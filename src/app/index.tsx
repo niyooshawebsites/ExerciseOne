@@ -1,20 +1,21 @@
-import { StyleSheet, Platform } from "react-native";
+import { StyleSheet, Platform, ScrollView } from "react-native";
 import PokemonCard from "../../components/PokemonCard";
 import { SafeAreaView } from "react-native-safe-area-context";
+import pokemonImages from "../../data/pokemonImages";
+import pokemonData from "../../data/pokemon.json";
 
 export default function Index() {
-  const charmanderData = {
-    name: "Charmander",
-    image: require("../../assets/images/charmander.png"),
-    type: "Fire",
-    hp: 39,
-    moves: ["Scratch", "Ember", "Growl", "Leer"],
-    weaknesses: ["Water", "Rock"],
-  };
-
   return (
     <SafeAreaView style={styles.container}>
-      <PokemonCard {...charmanderData} />
+      <ScrollView>
+        {pokemonData.map((pokemon) => (
+          <PokemonCard
+            {...pokemon}
+            image={pokemonImages[pokemon.id]}
+            key={pokemon.id}
+          />
+        ))}
+      </ScrollView>
     </SafeAreaView>
   );
 }
